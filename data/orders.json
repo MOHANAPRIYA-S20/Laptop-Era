@@ -1,0 +1,78 @@
+[
+  {
+    "orderId": "ORD-454443",
+    "customer": {
+      "name": "nandhu ",
+      "email": "Nonu1234@gmail.com",
+      "phone": "3452678544",
+      "address": "Sree Nagar-Madurai"
+    },
+    "product": {
+      "id": 4,
+      "name": "APPLE 2025 MACBOOT",
+      "description": "13-inch, 10-core CPU and 8-core GPU, 16GB Unified Memory, 256GB",
+      "price": "79,000",
+      "oldPrice": "99,000",
+      "image": "MacBook.jpeg",
+      "promo": "only for May-june"
+    },
+    "createdAt": "2026-05-21T15:22:15.414Z"
+  },
+  {
+    "orderId": "ORD-232581",
+    "customer": {
+      "name": "sree",
+      "email": "sree12345@gmail.com",
+      "phone": "6548874653",
+      "address": "Madurai"
+    },
+    "product": {
+      "id": 6,
+      "name": "ASUS ROG G75VW",
+      "description": "InteL Core i7 3720QM",
+      "price": "83,000",
+      "oldPrice": "1,00000",
+      "image": "ASUS 12.jpg",
+      "promo": "only for May-june"
+    },
+    "createdAt": "2026-05-21T15:30:15.120Z"
+  },
+  {
+    "orderId": "ORD-926190",
+    "customer": {
+      "name": "sree",
+      "email": "sree12345@gmail.com",
+      "phone": "6548874653",
+      "address": "RMS Nagar - Thanjavur"
+    },
+    "product": {
+      "id": 2,
+      "name": "HP BACKLIT",
+      "description": "Intel core i5 ,12 Gen",
+      "price": "90,000",
+      "oldPrice": "1,25000",
+      "image": "hp laptop.jpg",
+      "promo": "only for May-june"
+    },
+    "createdAt": "2026-05-21T15:33:12.292Z"
+  },
+  {
+    "orderId": "ORD-550740",
+    "customer": {
+      "name": "sree",
+      "email": "sree12345@gmail.com",
+      "phone": "6548874653",
+      "address": "Sree Nagar-Madurai"
+    },
+    "product": {
+      "id": 2,
+      "name": "HP BACKLIT",
+      "description": "Intel core i5 ,12 Gen",
+      "price": "90,000",
+      "oldPrice": "1,25000",
+      "image": "hp laptop.jpg",
+      "promo": "only for May-june"
+    },
+    "createdAt": "2026-05-22T08:15:25.954Z"
+  }
+]

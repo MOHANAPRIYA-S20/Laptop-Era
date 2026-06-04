@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Laptops Era</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.12.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="Singup.css">
+    <style>
+        .title-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .link-custom {
+            color: #00f2fe !important;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s ease;
+        }
+
+        .link-custom:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        /* Pill Tab Styling */
+        .nav-pills .nav-link {
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%) !important;
+            color: #090d16 !important;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            border-color: rgba(0, 242, 254, 0.3);
+            color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="boot">
+        <h2 class="text-center mb-4 title-gradient"><i class="bi bi-laptop"></i> Laptops Era</h2>
+        
+        <!-- Tab Navigation Switcher -->
+        <ul class="nav nav-pills mb-4 justify-content-center" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active px-4 py-2" id="signin-tab" data-bs-toggle="pill" data-bs-target="#signin-pane" type="button" role="tab" aria-controls="signin-pane" aria-selected="true">Sign In</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-4 py-2" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup-pane" type="button" role="tab" aria-controls="signup-pane" aria-selected="false">Sign Up</button>
+            </li>
+        </ul>
+
+        <div id="message" class="text-center mb-3"></div>
+
+        <div class="tab-content" id="authTabsContent">
+            <!-- Sign In Pane -->
+            <div class="tab-pane fade show active" id="signin-pane" role="tabpanel" aria-labelledby="signin-tab" tabindex="0">
+                <form id="signinForm">
+                    <div class="mb-3">
+                        <label for="signinEmail" class="form-label">Email address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bi bi-envelope"></span>
+                            <input type="email" class="form-control" id="signinEmail" placeholder="Enter email" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signinPassword" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bi bi-lock"></span>
+                            <input type="password" class="form-control" id="signinPassword" placeholder="Enter password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient-btn w-100 mt-3 bi bi-box-arrow-in-right">&nbsp; Sign In</button>
+                </form>
+                <p class="text-center mt-4 mb-0 small text-secondary">Don't have an account? <a href="#signup" class="link-custom" onclick="switchTab('#signup')">Sign Up Now</a></p>
+            </div>
+
+            <!-- Sign Up Pane -->
+            <div class="tab-pane fade" id="signup-pane" role="tabpanel" aria-labelledby="signup-tab" tabindex="0">
+                <form id="signupForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bi bi-person"></span>
+                            <input type="text" class="form-control" id="username" placeholder="Enter username" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bi bi-envelope"></span>
+                            <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bi bi-lock"></span>
+                            <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gradient-btn w-100 mt-3 bi bi-box-arrow-in-right">&nbsp; Sign Up</button>
+                </form>
+                <p class="text-center mt-4 mb-0 small text-secondary">Already have an account? <a href="#signin" class="link-custom" onclick="switchTab('#signin')">Sign In Now</a></p>
+            </div>
+        </div>
+
+        <p class="text-center small text-secondary mt-4 mb-0"><a href="index.html" class="text-secondary text-decoration-none"><i class="bi bi-house-door-fill"></i> Home</a>  &bull;  <a href="bookings.html" class="text-secondary text-decoration-none"><i class="bi bi-journal-bookmark-fill"></i> Bookings</a>  &bull;  <a href="#" class="text-secondary text-decoration-none">Reviews*</a></p>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Switch tab programmatically
+        function switchTab(hash) {
+            window.location.hash = hash;
+        }
+
+        // Listen for hashchange to switch tab
+        function handleHashTabSwitch() {
+            const hash = window.location.hash;
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = ''; // clear messages when switching
+            
+            if (hash === '#signup') {
+                const signupTabEl = document.querySelector('#signup-tab');
+                if (signupTabEl) {
+                    const tab = bootstrap.Tab.getOrCreateInstance(signupTabEl);
+                    tab.show();
+                }
+            } else {
+                const signinTabEl = document.querySelector('#signin-tab');
+                if (signinTabEl) {
+                    const tab = bootstrap.Tab.getOrCreateInstance(signinTabEl);
+                    tab.show();
+                }
+            }
+        }
+
+        window.addEventListener('hashchange', handleHashTabSwitch);
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if user is already signed in
+            if (localStorage.getItem('currentUser')) {
+                const messageDiv = document.getElementById('message');
+                messageDiv.innerHTML = `<div class="alert alert-info py-2">You are already signed in. Redirecting...</div>`;
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+                return;
+            }
+            handleHashTabSwitch();
+        });
+
+        // Sign Up form submission
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.innerHTML = `<div class="alert alert-success py-2">${data.message || 'Registered successfully! Logging in...'}</div>`;
+                    
+                    // Auto login after signup
+                    localStorage.setItem('currentUser', JSON.stringify({ username, email }));
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    messageDiv.innerHTML = `<div class="alert alert-danger py-2">${data.error}</div>`;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `<div class="alert alert-danger py-2">An error occurred. Please try again.</div>`;
+            }
+        });
+
+        // Sign In form submission
+        document.getElementById('signinForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.innerHTML = `<div class="alert alert-success py-2">${data.message}</div>`;
+                    
+                    // Save user to localStorage
+                    localStorage.setItem('currentUser', JSON.stringify(data.user));
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    messageDiv.innerHTML = `<div class="alert alert-danger py-2">${data.error}</div>`;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `<div class="alert alert-danger py-2">An error occurred. Please try again.</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

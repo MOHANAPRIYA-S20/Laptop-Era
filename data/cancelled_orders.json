@@ -1,0 +1,26 @@
+[
+  {
+    "orderId": "ORD-822804",
+    "cancelledAt": "2026-05-22T08:34:04.554Z",
+    "reason": "Skipped (Not provided)",
+    "originalOrder": {
+      "orderId": "ORD-822804",
+      "customer": {
+        "name": "mona",
+        "email": "good123@gmail.com",
+        "phone": "4657869778",
+        "address": "RMS Nagar - Thanjavur"
+      },
+      "product": {
+        "id": 5,
+        "name": "Lenovo LOQ",
+        "description": "12th Gen,Intel i5-Luna Grey",
+        "price": "43,000",
+        "oldPrice": "87,000",
+        "image": "lenova loq 23.jpg",
+        "promo": "only for May-june"
+      },
+      "createdAt": "2026-05-21T15:13:33.467Z"
+    }
+  }
+]

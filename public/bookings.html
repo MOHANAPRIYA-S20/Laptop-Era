@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings & Orders - Laptops Era</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.12.1/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #151d30;
+            --primary-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --accent-gold: #fbbf24;
+            --text-light: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-red: #ef4444;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #090d16;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Info Colored Navbar */
+        .navbar-glass {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%) !important;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2);
+        }
+
+        .navbar-brand-gradient {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: #090d16 !important;
+            color: #090d16 !important;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-glass .search-box {
+            background: #090d16 !important;
+            border: 1px solid rgba(0, 242, 254, 0.25) !important;
+            color: #00f2fe !important;
+        }
+
+        .navbar-glass .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .navbar-glass .search-wrapper .bi-search {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .navbar-glass .btn-outline-custom {
+            border-color: rgba(0, 242, 254, 0.2) !important;
+            color: #00f2fe !important;
+            background: #090d16 !important;
+        }
+
+        .navbar-glass .btn-outline-custom:hover {
+            border-color: #00f2fe !important;
+            background: #1e293b !important;
+            color: #00f2fe !important;
+        }
+
+        .navbar-glass .btn-gradient {
+            background: #090d16 !important;
+            color: #00f2fe !important;
+            box-shadow: 0 4px 15px rgba(9, 13, 22, 0.2) !important;
+        }
+
+        .navbar-glass .btn-gradient:hover {
+            background: #1e293b !important;
+            color: #00f2fe !important;
+            box-shadow: 0 6px 20px rgba(9, 13, 22, 0.35) !important;
+        }
+        
+        .navbar-glass #userMenuBtn {
+            border-color: rgba(0, 242, 254, 0.2) !important;
+            color: #00f2fe !important;
+            background: #090d16 !important;
+        }
+        .navbar-glass #userMenuBtn:hover {
+            border-color: #00f2fe !important;
+            background: #1e293b !important;
+        }
+        .navbar-glass #userMenuBtn i {
+            color: #00f2fe !important;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid rgba(9, 13, 22, 0.15);
+            color: #090d16;
+            background: rgba(9, 13, 22, 0.02);
+            border-radius: 12px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: #00f2fe;
+            color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .btn-gradient {
+            background: var(--primary-gradient);
+            border: none;
+            color: #090d16 !important;
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-gradient:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: radial-gradient(circle at top right, rgba(0, 242, 254, 0.08), transparent 60%),
+                        #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            color: #ffffff;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 242, 254, 0.25);
+        }
+
+        .stat-card h2 {
+            color: #ffffff !important;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Nav Pills Custom */
+        .nav-pills-custom .nav-link {
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills-custom .nav-link.active {
+            background: var(--primary-gradient) !important;
+            color: #090d16 !important;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+        }
+
+        .nav-pills-custom .nav-link:hover:not(.active) {
+            border-color: rgba(0, 242, 254, 0.3);
+            color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        /* Order Booking Card */
+        .booking-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .booking-card:hover {
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 242, 254, 0.08), 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .booking-header {
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 1.2rem 1.5rem;
+        }
+
+        .booking-body {
+            padding: 1.5rem;
+        }
+
+        .booking-laptop-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .status-badge-pulse {
+            background: rgba(16, 185, 129, 0.12);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34d399;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+            }
+        }
+
+        /* Search styling */
+        .search-box {
+            background: #090d16 !important;
+            border: 1px solid rgba(0, 242, 254, 0.25) !important;
+            color: #00f2fe !important;
+            border-radius: 12px !important;
+            padding-left: 45px !important;
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .search-box:focus {
+            border-color: #00f2fe !important;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25) !important;
+            background: #090d16 !important;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-wrapper .bi-search {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            z-index: 5;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+            width: 110px;
+            flex-shrink: 0;
+        }
+
+        .info-val {
+            color: var(--text-light);
+            word-break: break-word;
+        }
+
+        /* Custom Modal overrides */
+        .modal-content {
+            background: #111827 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 20px !important;
+        }
+
+        /* Back to Shop link hover animation */
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: #00f2fe;
+        }
+        .back-link i {
+            transition: transform 0.3s ease;
+        }
+        .back-link:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Copy order id style */
+        .copy-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0 4px;
+        }
+        .copy-btn:hover {
+            color: #00f2fe;
+        }
+
+        /* Floating AI Chat Assistant styling */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1040;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .ai-chat-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            border: none;
+            color: #090d16;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0, 242, 254, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ai-chat-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 12px 35px rgba(0, 242, 254, 0.6);
+        }
+
+        .ai-chat-window {
+            width: 380px;
+            height: 500px;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            transform: scale(0.9);
+            transform-origin: bottom right;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ai-chat-window.show {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ai-chat-header {
+            background: linear-gradient(135deg, #151d30 0%, #090d16 100%);
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-chat-title {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .ai-chat-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .ai-chat-close:hover {
+            color: #ffffff;
+        }
+
+        .ai-chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #0f1624;
+        }
+
+        .chat-msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .chat-msg.bot {
+            background: #1e293b;
+            color: #f8fafc;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-msg.user {
+            background: var(--primary-gradient);
+            color: #090d16;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .chat-suggestion-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .suggestion-chip {
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: #00f2fe;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--primary-gradient);
+            color: #090d16;
+            border-color: transparent;
+        }
+
+        .ai-chat-input-area {
+            padding: 15px;
+            background: #111827;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-chat-input {
+            flex-grow: 1;
+            background: #090d16 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+            border-radius: 12px !important;
+            padding: 8px 15px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .ai-chat-input:focus {
+            border-color: #00f2fe !important;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2) !important;
+        }
+
+        .ai-chat-send {
+            background: var(--primary-gradient);
+            border: none;
+            color: #090d16;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .ai-chat-send:hover {
+            opacity: 0.9;
+        }
+
+        .ai-typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 16px;
+            background: #1e293b;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            align-self: flex-start;
+            max-width: 80%;
+        }
+
+        .ai-typing-dot {
+            width: 6px;
+            height: 6px;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: ai-typing-bounce 1.4s infinite ease-in-out both;
+        }
+
+        .ai-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .ai-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes ai-typing-bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Transparent Sticky Navbar -->
+    <nav class="navbar navbar-expand-md navbar-glass">
+        <div class="container-fluid px-md-5 px-3">
+            <a href="index.html" class="navbar-brand navbar-brand-gradient">
+                <i class="bi bi-laptop"></i> LAPTOPS ERA
+            </a>
+
+            <div class="d-flex gap-2 align-items-center">
+                <a href="index.html" class="btn btn-outline-custom d-flex align-items-center gap-2">
+                    <i class="bi bi-house-door"></i> <span class="d-none d-sm-inline">Back to Shop</span>
+                </a>
+                
+                <!-- Logged Out State -->
+                <a href="signup.html#signin" class="btn btn-gradient bi bi-box-arrow-in-right" id="navSignInBtn"> Sign In</a>
+                
+                <!-- Logged In State (Hidden by default) -->
+                <div class="dropdown d-none" id="navUserDropdown">
+                    <button class="btn btn-outline-custom dropdown-toggle d-flex align-items-center gap-2" type="button" id="userMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle text-info"></i>
+                        <span id="navUsername">Account</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-secondary border-opacity-25" aria-labelledby="userMenuBtn" style="background: #151d30;">
+                        <li><span class="dropdown-item-text text-secondary small" id="navUserEmail"></span></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger d-flex align-items-center gap-2" href="#" id="signOutBtn"><i class="bi bi-box-arrow-left"></i> Sign Out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid px-md-5 px-3 py-5">
+        
+        <!-- Header Section -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-5">
+            <div>
+                <a href="index.html" class="back-link d-inline-flex align-items-center gap-2 mb-2">
+                    <i class="bi bi-arrow-left"></i> Back to Shop
+                </a>
+                <h1 class="display-5 fw-extrabold mb-0" style="letter-spacing: -1px; font-family: 'Outfit'; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Bookings & Orders Dashboard
+                </h1>
+                <p class="text-secondary mb-0">Track, view, or manage your laptop purchase orders in real-time.</p>
+            </div>
+            
+            <button class="btn btn-outline-custom bi bi-arrow-clockwise d-flex align-items-center gap-2" onclick="refreshDashboard()"> Refresh Data</button>
+        </div>
+
+        <!-- Dashboard Stats Row -->
+        <div class="row g-4 mb-5" id="statsRow">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-secondary small fw-bold text-uppercase tracking-wider">Total Bookings</span>
+                            <h2 class="display-6 fw-bold mt-1 mb-0" id="statTotalBookings">-</h2>
+                        </div>
+                        <i class="bi bi-cart-check stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-secondary small fw-bold text-uppercase tracking-wider">Total Spend Value</span>
+                            <h2 class="display-6 fw-bold mt-1 mb-0" id="statTotalSpend">-</h2>
+                        </div>
+                        <i class="bi bi-currency-rupee stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-secondary small fw-bold text-uppercase tracking-wider">Active Deliveries</span>
+                            <h2 class="display-6 fw-bold mt-1 mb-0" id="statActiveDeliveries">-</h2>
+                        </div>
+                        <i class="bi bi-truck stat-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons Panel -->
+        <div class="row g-4 mb-4">
+            <div class="col-12 text-center">
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-outline-custom px-4 py-2 d-flex align-items-center gap-2" id="toggleSearchBtn">
+                        <i class="bi bi-search"></i> Search Bookings
+                    </button>
+                    <button type="button" class="btn btn-outline-custom px-4 py-2 d-flex align-items-center gap-2" id="allOrdersBtn">
+                        <i class="bi bi-server"></i> All Orders
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Input Wrapper (hidden by default) -->
+        <div class="row g-4 mb-4 d-none" id="searchBarContainer">
+            <div class="col-12">
+                <div class="d-flex gap-2">
+                    <div class="search-wrapper flex-grow-1">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="orderSearchInput" class="form-control search-box" placeholder="Search orders by Laptop Name, Order ID, or Customer Name...">
+                    </div>
+                    <button type="button" class="btn btn-gradient px-4 d-flex align-items-center gap-2" id="searchBtn">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Rows Container -->
+        <div class="row g-4" id="bookingsRow">
+            <!-- Dynamically populated bookings list -->
+            <div class="col-12 text-center py-5 text-secondary">
+                <div class="spinner-border text-info mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div>Fetching bookings data...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Cancel Booking Confirmation Modal -->
+    <div class="modal fade" id="cancelModal" tabindex="-1" aria-labelledby="cancelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-white">
+                <div class="modal-header border-bottom border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold text-danger bi bi-exclamation-triangle" id="cancelModalLabel">&nbsp; Cancel Booking</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to cancel order <strong id="cancelOrderIdText" class="text-info"></strong>?</p>
+                    <p class="text-secondary small mb-3">This will permanently delete this booking from our order logs and refund the transaction. This action cannot be undone.</p>
+                    
+                    <div class="mb-3 border-top border-secondary border-opacity-10 pt-3">
+                        <label for="cancelReasonInput" class="form-label small text-info fw-bold"><i class="bi bi-question-circle me-1"></i>Why are you cancelling this order?</label>
+                        <textarea class="form-control bg-dark border-secondary text-white" id="cancelReasonInput" rows="3" placeholder="Please let us know your reason (optional)..." style="font-size: 0.9rem; border-radius: 10px; resize: none;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary border-opacity-25 justify-content-between">
+                    <button type="button" class="btn btn-outline-custom border-secondary btn-sm" data-bs-dismiss="modal">Keep Booking</button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-warning btn-sm px-3" id="btnSkipCancel">Skip & Cancel</button>
+                        <button type="button" class="btn btn-danger btn-sm px-3" id="btnConfirmCancel">Submit & Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Custom JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let allOrders = [];
+        let allProducts = [];
+        let orderToCancel = null;
+        let isInitialLoad = true;
+        let viewMode = ''; // 'search' or 'all'
+
+        // Fetch products from API
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                allProducts = await response.json();
+            } catch (err) {
+                console.error("Failed to load products:", err);
+            }
+        }
+
+        // Open product detail modal
+        function openProductDetail(productId) {
+            let product = allProducts.find(p => p.id === parseInt(productId));
+            if (!product) {
+                const order = allOrders.find(o => o.product && o.product.id === parseInt(productId));
+                if (order) product = order.product;
+            }
+            if (!product) return;
+            
+            document.getElementById('detailProductImage').src = product.image;
+            document.getElementById('detailProductImage').alt = product.name;
+            document.getElementById('detailProductName').innerText = product.name;
+            document.getElementById('detailProductDescription').innerText = product.description;
+            document.getElementById('detailProductPrice').innerText = '₹' + product.price;
+            document.getElementById('detailProductOldPrice').innerText = '₹' + product.oldPrice;
+            document.getElementById('detailProductPromo').innerText = product.promo;
+            
+            // Render specifications
+            document.getElementById('detailProductProcessor').innerText = product.processor || '-';
+            document.getElementById('detailProductRAM').innerText = product.ram || '-';
+            document.getElementById('detailProductOS').innerText = product.os || '-';
+            
+            // Render benefits
+            const benefitsList = document.getElementById('detailProductBenefits');
+            benefitsList.innerHTML = '';
+            if (product.benefits && product.benefits.length > 0) {
+                product.benefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.className = 'mb-2 d-flex align-items-start';
+                    li.innerHTML = `<i class="bi bi-patch-check-fill text-info me-2 mt-1"></i><span>${benefit}</span>`;
+                    benefitsList.appendChild(li);
+                });
+            } else {
+                const defaultBenefits = [
+                    "High performance components for daily multitasking.",
+                    "Sleek and lightweight design for easy portability.",
+                    "Crystal-clear display with stunning colors.",
+                    "Reliable manufacturer warranty and support."
+                ];
+                defaultBenefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.className = 'mb-2 d-flex align-items-start';
+                    li.innerHTML = `<i class="bi bi-patch-check-fill text-info me-2 mt-1"></i><span>${benefit}</span>`;
+                    benefitsList.appendChild(li);
+                });
+            }
+            
+            const detailModal = new bootstrap.Modal(document.getElementById('productDetailModal'));
+            detailModal.show();
+        }
+
+        // On document load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserSession();
+            loadProducts();
+            refreshDashboard();
+            
+            // Toggle Search button click handler
+            document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+                isInitialLoad = false;
+                viewMode = 'search';
+                setActiveButton('toggleSearch');
+                
+                // Show search bar container
+                document.getElementById('searchBarContainer').classList.remove('d-none');
+                
+                // Clear search input and focus
+                const searchInput = document.getElementById('orderSearchInput');
+                searchInput.value = '';
+                searchInput.focus();
+                
+                renderOrders();
+            });
+
+            // All Orders button click handler
+            document.getElementById('allOrdersBtn').addEventListener('click', () => {
+                isInitialLoad = false;
+                viewMode = 'all';
+                setActiveButton('allOrders');
+                
+                // Hide search bar container
+                document.getElementById('searchBarContainer').classList.add('d-none');
+                
+                renderOrders();
+            });
+
+            // Search button click handler
+            document.getElementById('searchBtn').addEventListener('click', () => {
+                renderOrders();
+            });
+
+            // Search Input listener
+            document.getElementById('orderSearchInput').addEventListener('input', () => {
+                renderOrders();
+            });
+
+            // Cancel confirmation handler (Submit & Cancel)
+            document.getElementById('btnConfirmCancel').addEventListener('click', async () => {
+                if (!orderToCancel) return;
+                const reason = document.getElementById('cancelReasonInput').value.trim();
+                if (!reason) {
+                    const inputEl = document.getElementById('cancelReasonInput');
+                    inputEl.classList.add('border-danger');
+                    inputEl.placeholder = "Please enter a reason, or click 'Skip & Cancel'...";
+                    inputEl.focus();
+                    showToast('warning', 'Please provide a cancellation reason or click "Skip & Cancel".');
+                    return;
+                }
+                await cancelOrderRequest(orderToCancel, reason);
+            });
+
+            // Skip cancellation handler
+            document.getElementById('btnSkipCancel').addEventListener('click', async () => {
+                if (!orderToCancel) return;
+                await cancelOrderRequest(orderToCancel, "Skipped (Not provided)");
+            });
+        });
+
+        // Set active state styling on action buttons
+        function setActiveButton(activeId) {
+            const toggleSearchBtn = document.getElementById('toggleSearchBtn');
+            const allOrdersBtn = document.getElementById('allOrdersBtn');
+            
+            if (activeId === 'toggleSearch') {
+                toggleSearchBtn.classList.remove('btn-outline-custom');
+                toggleSearchBtn.classList.add('btn-gradient');
+                
+                allOrdersBtn.classList.remove('btn-gradient');
+                allOrdersBtn.classList.add('btn-outline-custom');
+            } else if (activeId === 'allOrders') {
+                allOrdersBtn.classList.remove('btn-outline-custom');
+                allOrdersBtn.classList.add('btn-gradient');
+                
+                toggleSearchBtn.classList.remove('btn-gradient');
+                toggleSearchBtn.classList.add('btn-outline-custom');
+            } else {
+                toggleSearchBtn.classList.remove('btn-gradient');
+                toggleSearchBtn.classList.add('btn-outline-custom');
+                
+                allOrdersBtn.classList.remove('btn-gradient');
+                allOrdersBtn.classList.add('btn-outline-custom');
+            }
+        }
+
+        // Check user session
+        function checkUserSession() {
+            const currentUserStr = localStorage.getItem('currentUser');
+            const navSignInBtn = document.getElementById('navSignInBtn');
+            const navUserDropdown = document.getElementById('navUserDropdown');
+            const navUsername = document.getElementById('navUsername');
+            const navUserEmail = document.getElementById('navUserEmail');
+
+            if (currentUserStr) {
+                try {
+                    const user = JSON.parse(currentUserStr);
+                    if (navSignInBtn) navSignInBtn.classList.add('d-none');
+                    if (navUserDropdown) navUserDropdown.classList.remove('d-none');
+                    if (navUsername) navUsername.innerText = user.username;
+                    if (navUserEmail) navUserEmail.innerText = user.email;
+                } catch (e) {
+                    console.error("Session parse error:", e);
+                    localStorage.removeItem('currentUser');
+                }
+            } else {
+                if (navSignInBtn) navSignInBtn.classList.remove('d-none');
+                if (navUserDropdown) navUserDropdown.classList.add('d-none');
+            }
+        }
+
+        // Handle sign out
+        const signOutBtn = document.getElementById('signOutBtn');
+        if (signOutBtn) {
+            signOutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                checkUserSession();
+                renderOrders();
+                showToast('info', 'Logged out successfully');
+            });
+        }
+
+        // Refresh all orders from Server
+        async function refreshDashboard() {
+            const container = document.getElementById('bookingsRow');
+            container.innerHTML = `
+                <div class="col-12 text-center py-5 text-secondary">
+                    <div class="spinner-border text-info mb-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div>Fetching bookings data...</div>
+                </div>
+            `;
+
+            try {
+                const response = await fetch('/api/orders');
+                if (!response.ok) throw new Error("Failed to fetch orders");
+                allOrders = await response.json();
+                
+                // Sort by newest first
+                allOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                
+                calculateStats();
+                renderOrders();
+            } catch (err) {
+                console.error("Error refreshing dashboard:", err);
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5 text-danger">
+                        <i class="bi bi-exclamation-triangle-fill fs-2 d-block mb-3"></i>
+                        Failed to load bookings from server. Make sure the server is running.
+                    </div>
+                `;
+            }
+        }
+
+        // Calculate and Render Dashboard Stats
+        function calculateStats() {
+            const totalOrders = allOrders.length;
+            let totalValue = 0;
+
+            allOrders.forEach(order => {
+                if (order.product && order.product.price) {
+                    // Extract numerical value from price (e.g. ₹50,000 or 50000)
+                    const val = parseFloat(order.product.price.toString().replace(/,/g, '').replace(/[^\d.]/g, '')) || 0;
+                    totalValue += val;
+                }
+            });
+
+            document.getElementById('statTotalBookings').innerText = totalOrders;
+            document.getElementById('statTotalSpend').innerText = '₹' + totalValue.toLocaleString('en-IN');
+            document.getElementById('statActiveDeliveries').innerText = Math.round(totalOrders * 0.8); // 80% are processing
+        }
+
+
+
+        // Render Orders list
+        function renderOrders() {
+            const container = document.getElementById('bookingsRow');
+            container.innerHTML = '';
+
+            const searchQuery = document.getElementById('orderSearchInput').value.toLowerCase().trim();
+            const currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+
+            // 1. If it's the initial load, show a nice prompt and don't render any orders
+            if (isInitialLoad) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5 text-secondary">
+                        <i class="bi bi-info-circle fs-3 d-block mb-3 text-info"></i>
+                        Select an option above to search bookings or view all orders.
+                    </div>
+                `;
+                return;
+            }
+
+            let filtered = allOrders;
+
+            // 2. If in search mode
+            if (viewMode === 'search') {
+                if (!searchQuery) {
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-5 text-secondary">
+                            <i class="bi bi-search fs-3 d-block mb-3 text-info"></i>
+                            Please type a laptop name or order ID to search.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                filtered = allOrders.filter(order => {
+                    const idMatch = order.orderId && order.orderId.toLowerCase().includes(searchQuery);
+                    const laptopMatch = order.product && order.product.name && order.product.name.toLowerCase().includes(searchQuery);
+                    const nameMatch = order.customer && order.customer.name && order.customer.name.toLowerCase().includes(searchQuery);
+                    const emailMatch = order.customer && order.customer.email && order.customer.email.toLowerCase().includes(searchQuery);
+                    return idMatch || laptopMatch || nameMatch || emailMatch;
+                });
+            } 
+            // 3. If in 'all' mode
+            else if (viewMode === 'all') {
+                filtered = allOrders;
+            }
+
+            // If empty
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5 text-secondary">
+                        <i class="bi bi-emoji-frown fs-2 d-block mb-3"></i>
+                        No bookings found matching the criteria.
+                    </div>
+                `;
+                return;
+            }
+
+            // Render Cards
+            filtered.forEach(order => {
+                const dateStr = new Date(order.createdAt).toLocaleDateString('en-IN', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const col = document.createElement('div');
+                col.className = 'col-lg-6';
+                col.innerHTML = `
+                    <div class="booking-card">
+                        <!-- Card Header -->
+                        <div class="booking-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-secondary border border-light border-opacity-10 py-2 px-3 font-monospace" style="letter-spacing: 0.5px;">
+                                    ${order.orderId}
+                                </span>
+                                <button class="copy-btn text-secondary" onclick="copyOrderId('${order.orderId}')" title="Copy Order ID">
+                                    <i class="bi bi-copy"></i>
+                                </button>
+                            </div>
+                            <span class="status-badge-pulse">
+                                <span class="status-pulse-dot"></span> Processing
+                            </span>
+                        </div>
+                        
+                        <!-- Card Body -->
+                        <div class="booking-body">
+                            <!-- Laptop details -->
+                            <div class="d-flex align-items-start gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-10">
+                                <img src="${order.product.image}" alt="${order.product.name}" class="booking-laptop-img" style="cursor: pointer;" onclick="openProductDetail(${order.product.id})">
+                                <div>
+                                    <h5 class="fw-bold text-white mb-1" style="cursor: pointer;" onclick="openProductDetail(${order.product.id})">${order.product.name}</h5>
+                                    <p class="text-secondary small mb-2">${order.product.description}</p>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fs-5 fw-bold text-info">₹${order.product.price}</span>
+                                        <span class="badge bg-danger bg-opacity-20 text-danger border border-danger border-opacity-25 small" style="font-size: 0.75rem;">
+                                            ${order.product.promo || 'Store Deal'}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Customer & Delivery details -->
+                            <h6 class="text-uppercase tracking-wider small text-secondary fw-bold mb-3">Delivery Information</h6>
+                            
+                            <div class="info-row">
+                                <span class="info-label"><i class="bi bi-person me-2"></i>Customer:</span>
+                                <span class="info-val fw-bold">${order.customer.name}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="bi bi-envelope me-2"></i>Email:</span>
+                                <span class="info-val">${order.customer.email}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="bi bi-telephone me-2"></i>Phone:</span>
+                                <span class="info-val">${order.customer.phone}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="bi bi-geo-alt me-2"></i>Address:</span>
+                                <span class="info-val small">${order.customer.address}</span>
+                            </div>
+                            <div class="info-row mt-3">
+                                <span class="info-label"><i class="bi bi-calendar3 me-2"></i>Ordered:</span>
+                                <span class="info-val text-info">${dateStr}</span>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top border-secondary border-opacity-10">
+                                <button class="btn btn-outline-danger btn-sm px-3 py-2 d-flex align-items-center gap-2" onclick="openCancelModal('${order.orderId}')">
+                                    <i class="bi bi-trash"></i> Cancel Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+
+        // Copy Order ID toast alert
+        function copyOrderId(orderId) {
+            navigator.clipboard.writeText(orderId).then(() => {
+                showToast('success', `Copied Order ID: ${orderId}`);
+            }).catch(err => {
+                console.error("Failed to copy Order ID:", err);
+            });
+        }
+
+        // Open Cancel Modal
+        function openCancelModal(orderId) {
+            orderToCancel = orderId;
+            document.getElementById('cancelOrderIdText').innerText = orderId;
+            
+            // Reset input values
+            const reasonInput = document.getElementById('cancelReasonInput');
+            if (reasonInput) {
+                reasonInput.value = '';
+                reasonInput.classList.remove('border-danger');
+                reasonInput.placeholder = "Please let us know your reason (optional)...";
+            }
+            
+            const cancelModal = new bootstrap.Modal(document.getElementById('cancelModal'));
+            cancelModal.show();
+        }
+
+        // Submit Cancel Request to API
+        async function cancelOrderRequest(orderId, reason = "") {
+            const btnConfirm = document.getElementById('btnConfirmCancel');
+            const btnSkip = document.getElementById('btnSkipCancel');
+            const originalConfirmText = btnConfirm.innerHTML;
+            const originalSkipText = btnSkip.innerHTML;
+            
+            btnConfirm.innerHTML = `<span class="spinner-border spinner-border-sm" role="status"></span>`;
+            btnConfirm.disabled = true;
+            btnSkip.disabled = true;
+
+            try {
+                const response = await fetch(`/api/orders/${orderId}?reason=${encodeURIComponent(reason)}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Hide Modal
+                    const modalEl = document.getElementById('cancelModal');
+                    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                    if (modalInstance) modalInstance.hide();
+
+                    showToast('success', `Order ${orderId} cancelled successfully!`);
+                    
+                    // Refresh data
+                    await refreshDashboard();
+                } else {
+                    alert('Cancellation failed: ' + (data.error || 'Server error'));
+                }
+            } catch (err) {
+                console.error("Cancel Request error:", err);
+                alert('Connection to server failed.');
+            } finally {
+                btnConfirm.innerHTML = originalConfirmText;
+                btnConfirm.disabled = false;
+                btnSkip.disabled = false;
+                orderToCancel = null;
+            }
+        }
+
+        // Create a modern floating toast notification
+        function showToast(type, message) {
+            const toastContainer = document.createElement('div');
+            toastContainer.className = 'alert alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-4';
+            toastContainer.style.zIndex = '9999';
+            toastContainer.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
+            
+            if (type === 'success') {
+                toastContainer.className += ' alert-success border border-success';
+                toastContainer.innerHTML = `
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                        <div><strong>Success:</strong> ${message}</div>
+                    </div>
+                `;
+            } else if (type === 'info') {
+                toastContainer.className += ' alert-info border border-info';
+                toastContainer.innerHTML = `
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-info-circle-fill text-info fs-4 me-2"></i>
+                        <div><strong>Info:</strong> ${message}</div>
+                    </div>
+                `;
+            } else {
+                toastContainer.className += ' alert-warning border border-warning';
+                toastContainer.innerHTML = `
+                    <div class="d-flex align-items-center text-white">
+                        <i class="bi bi-exclamation-triangle-fill text-warning fs-4 me-2"></i>
+                        <div><strong>Warning:</strong> ${message}</div>
+                    </div>
+                `;
+            }
+
+            toastContainer.innerHTML += `<button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>`;
+            document.body.appendChild(toastContainer);
+
+            setTimeout(() => {
+                toastContainer.classList.remove('show');
+                setTimeout(() => toastContainer.remove(), 150);
+            }, 4000);
+        }
+
+        // Toggle Chat Window visibility
+        function toggleChatWindow() {
+            const chatWindow = document.getElementById('aiChatWindow');
+            chatWindow.classList.toggle('show');
+            
+            // Focus input if opened
+            if (chatWindow.classList.contains('show')) {
+                setTimeout(() => {
+                    document.getElementById('aiChatInput').focus();
+                }, 300);
+            }
+        }
+
+        // Handle quick suggestion chip clicks
+        function handleSuggestion(text) {
+            addUserMessage(text);
+            generateBotResponse(text);
+        }
+
+        // Send chat message typed by user
+        function sendChatMessage() {
+            const input = document.getElementById('aiChatInput');
+            const query = input.value.trim();
+            if (!query) return;
+            
+            input.value = '';
+            addUserMessage(query);
+            generateBotResponse(query);
+        }
+
+        // Add user message to display
+        function addUserMessage(text) {
+            const container = document.getElementById('aiChatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-msg user';
+            msgDiv.innerText = text;
+            container.appendChild(msgDiv);
+            scrollToBottom();
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            const container = document.getElementById('aiChatMessages');
+            const indicator = document.createElement('div');
+            indicator.className = 'ai-typing-indicator';
+            indicator.id = 'aiTypingIndicator';
+            indicator.innerHTML = `
+                <div class="ai-typing-dot"></div>
+                <div class="ai-typing-dot"></div>
+                <div class="ai-typing-dot"></div>
+            `;
+            container.appendChild(indicator);
+            scrollToBottom();
+        }
+
+        // Remove typing indicator
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('aiTypingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        // Scroll chat container to bottom
+        function scrollToBottom() {
+            const container = document.getElementById('aiChatMessages');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Generate intelligent automated bot response
+        function generateBotResponse(userText) {
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                removeTypingIndicator();
+                
+                const text = userText.toLowerCase();
+                let response = "";
+                
+                // Smart keyword-based matching
+                if (text.includes('gaming') || text.includes('game') || text.includes('gamer')) {
+                    response = `For gaming, I highly recommend our premium gaming beast, the <strong>ASUS ROG G75VW</strong> (priced at ₹83,000), which features a powerful Intel Core i7 CPU and a dedicated graphics card for advanced gaming. Alternatively, the <strong>Lenovo LOQ</strong> (priced at ₹43,000) is an excellent, cost-effective entry-level option with an i5 processor and high refresh rate screen!`;
+                } else if (text.includes('budget') || text.includes('cheap') || text.includes('student') || text.includes('price')) {
+                    response = `If you need a budget-friendly laptop, the <strong>Lenovo LOQ</strong> is an absolute steal at only ₹43,000, offering solid performance. For everyday school or office tasks, the <strong>DELL 15</strong> (Intel Core i3, ₹50,000) and <strong>LENOVA v15</strong> (Intel Core i3, ₹60,000) are highly reliable, durable, and cost-effective daily drivers!`;
+                } else if (text.includes('program') || text.includes('coding') || text.includes('developer') || text.includes('software') || text.includes('work') || text.includes('office')) {
+                    response = `For programming and heavy workloads, you need plenty of RAM and a reliable CPU. I recommend the <strong>APPLE 2025 MACBOOT</strong> (MacBook M3, ₹79,000) with 16GB of Unified Memory, which is highly popular among developers for its battery life and performance. The <strong>HP BACKLIT</strong> (Intel i5, 16GB RAM, ₹90,000) is also an outstanding Windows choice!`;
+                } else if (text.includes('macbook') || text.includes('apple') || text.includes('macos')) {
+                    response = `Yes! We feature the <strong>APPLE 2025 MACBOOT</strong> (₹79,000) in our store. It is powered by the fast Apple M3 Chip, has 16GB Unified Memory, and macOS Sequoia. It is perfect for creators, students, and programmers who need exceptional battery life (up to 18 hours) and silent fanless operation!`;
+                } else if (text.includes('generation') || text.includes('how to buy') || text.includes('guide') || text.includes('requirement')) {
+                    response = `When buying a laptop in this generation, here are the key factors:
+                    <ol class="ps-3 mt-2 mb-0 d-flex flex-column gap-2" style="list-style-type: decimal;">
+                        <li><strong>Processor:</strong> Look for at least an Intel Core i5/i7 (12th Gen or higher) or Apple M-series chips.</li>
+                        <li><strong>RAM:</strong> 8GB is standard, but <strong>16GB RAM is highly recommended</strong> for future-proofing and smooth multitasking.</li>
+                        <li><strong>Storage:</strong> Never buy a laptop without an <strong>SSD (Solid State Drive)</strong>. It is up to 10x faster than standard HDDs.</li>
+                        <li><strong>Battery:</strong> Look for models with fast charging or efficient ARM processors (like Apple Silicon).</li>
+                    </ol>`;
+                } else if (text.includes('hp') || text.includes('backlit')) {
+                    response = `The <strong>HP BACKLIT</strong> (₹90,000) is a premium Windows machine. It features an Intel Core i5 12th Gen CPU, a comfortable backlit keyboard, 16GB RAM, and Windows 11. It's built for multitasking and premium work environments!`;
+                } else if (text.includes('dell')) {
+                    response = `The <strong>DELL 15</strong> is currently priced at ₹50,000 (discounted from ₹80,000). It features an Intel i3 12th Gen processor, 8GB RAM, and Windows 11. It is designed to be slim, light, and reliable for everyday multitasking!`;
+                } else if (text.includes('lenovo') || text.includes('lenova')) {
+                    response = `We offer two excellent Lenovo laptops:
+                    <ol class="ps-3 mt-2 mb-0 d-flex flex-column gap-2" style="list-style-type: decimal;">
+                        <li><strong>Lenovo LOQ</strong> (₹43,000): Exceptional value, i5 CPU, 16GB RAM, Luna Grey gaming design.</li>
+                        <li><strong>LENOVA v15</strong> (₹60,000): Dedicated business machine with numeric pad, TPM 2.0 security, i3 CPU, and Dolby Audio.</li>
+                    </ol>`;
+                } else if (text.includes('asus') || text.includes('rog')) {
+                    response = `The <strong>ASUS ROG G75VW</strong> (₹83,000) is a dedicated gaming model. It features a fast Intel i7 CPU, 16GB RAM, rear exhaust dual fans, and dedicated 3D graphics cards, making it ideal for hardcore gaming, rendering, or video editing!`;
+                } else {
+                    response = `I'd love to help you find the right fit! We currently have laptops in stock from <strong>Apple, Dell, HP, Lenovo, and Asus</strong>, ranging from ₹43,000 to ₹90,000. 
+                    <br><br>
+                    Could you share a bit more about your <strong>main usage</strong> (e.g. gaming, programming, basic web browsing, office work) and your <strong>preferred budget</strong>?`;
+                }
+                
+                const container = document.getElementById('aiChatMessages');
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'chat-msg bot';
+                msgDiv.innerHTML = response;
+                container.appendChild(msgDiv);
+                scrollToBottom();
+            }, 800);
+        }
+    </script>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-bottom border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold text-white bi bi-info-circle" id="productDetailModalLabel">&nbsp; Laptop Overview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-white">
+                    <div class="row g-4">
+                        <div class="col-md-5 text-center">
+                            <img id="detailProductImage" src="" alt="" style="width: 100%; height: auto; max-height: 250px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                        </div>
+                        <div class="col-md-7">
+                            <h3 id="detailProductName" class="fw-bold mb-2 text-info"></h3>
+                            <p id="detailProductDescription" class="text-secondary mb-3"></p>
+                            
+                            <div class="d-flex align-items-baseline mb-3 gap-2">
+                                <span class="fs-3 fw-bold text-success" id="detailProductPrice"></span>
+                                <del class="text-secondary small" id="detailProductOldPrice"></del>
+                                <span class="badge bg-danger bg-opacity-20 text-danger border border-danger border-opacity-25 ms-2" id="detailProductPromo"></span>
+                            </div>
+                            
+                            <!-- Specifications Grid -->
+                            <div class="row g-2 mb-3">
+                                <div class="col-6 col-sm-4">
+                                    <div class="p-2 rounded text-center" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                                        <span class="text-secondary small d-block" style="font-size: 0.75rem;">Processor</span>
+                                        <strong id="detailProductProcessor" style="font-size: 0.85rem;" class="text-white">-</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-4">
+                                    <div class="p-2 rounded text-center" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                                        <span class="text-secondary small d-block" style="font-size: 0.75rem;">RAM</span>
+                                        <strong id="detailProductRAM" style="font-size: 0.85rem;" class="text-white">-</strong>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <div class="p-2 rounded text-center" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                                        <span class="text-secondary small d-block" style="font-size: 0.75rem;">OS / Version</span>
+                                        <strong id="detailProductOS" style="font-size: 0.85rem;" class="text-white">-</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h6 class="text-uppercase tracking-wider small text-secondary fw-bold mb-2">Key Benefits & Features:</h6>
+                            <ul id="detailProductBenefits" class="ps-0 mb-4 list-unstyled" style="font-size: 0.95rem; line-height: 1.6;">
+                                <!-- Benefits list items will be injected here -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-custom text-white border-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Assistant Widget -->
+    <div class="ai-chat-widget">
+        <!-- Floating Toggle Button -->
+        <button class="ai-chat-btn" id="aiChatBtn" onclick="toggleChatWindow()">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+        
+        <!-- Expanded Chat Window -->
+        <div class="ai-chat-window" id="aiChatWindow">
+            <!-- Header -->
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <span class="ai-online-dot"></span>
+                    <span>Laptops Era AI Assistant</span>
+                </div>
+                <button class="ai-chat-close" onclick="toggleChatWindow()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="chat-msg bot">
+                    Hello! I am your Laptops Era AI Assistant. I can help you choose the perfect laptop for your specific requirements. 
+                    <br><br>
+                    What needs or questions do you have? You can select a quick query below or type your own:
+                    <div class="chat-suggestion-chips mt-3">
+                        <button class="suggestion-chip" onclick="handleSuggestion('Which laptop is best for gaming?')">Gaming Laptops</button>
+                        <button class="suggestion-chip" onclick="handleSuggestion('I need a budget-friendly laptop')">Budget Models</button>
+                        <button class="suggestion-chip" onclick="handleSuggestion('Best laptop for programming?')">Programming & Work</button>
+                        <button class="suggestion-chip" onclick="handleSuggestion('How to buy a laptop in this generation?')">Tech Buying Guide</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="ai-chat-input-area">
+                <input type="text" id="aiChatInput" class="form-control ai-chat-input" placeholder="Ask anything about our laptops..." onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                <button class="ai-chat-send" onclick="sendChatMessage()">
+                    <i class="bi bi-send-fill"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

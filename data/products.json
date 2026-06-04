@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "DELL 15",
+    "description": "Intel core i3 ,12 Gen",
+    "price": "50,000",
+    "oldPrice": "80,000",
+    "image": "Dell laptop.webp",
+    "promo": "only for May-june",
+    "processor": "Intel Core i3 (12th Gen)",
+    "ram": "8GB DDR4 RAM",
+    "os": "Windows 11 Home",
+    "benefits": [
+      "Thin & light design for great everyday portability",
+      "Stunning narrow border anti-glare display",
+      "Responsive performance with ultra-fast SSD storage",
+      "Optimized battery life with ExpressCharge technology"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "HP BACKLIT",
+    "description": "Intel core i5 ,12 Gen",
+    "price": "90,000",
+    "oldPrice": "1,25000",
+    "image": "hp laptop.jpg",
+    "promo": "only for May-june",
+    "processor": "Intel Core i5 (12th Gen)",
+    "ram": "16GB DDR4 RAM",
+    "os": "Windows 11 Home",
+    "benefits": [
+      "Premium backlit keyboard for comfortable night typing",
+      "Powerful Intel i5 processor for advanced multitasking",
+      "Elegant aluminum display finish with robust hinges",
+      "Fast charging and advanced audio by B&O"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "LENOVA v15",
+    "description": "Intel core i3 ,12 Gen",
+    "price": "60,000",
+    "oldPrice": "75,000",
+    "image": "Lenovo-2.jpg",
+    "promo": "only for May-june",
+    "processor": "Intel Core i3 (12th Gen)",
+    "ram": "8GB DDR4 RAM",
+    "os": "Windows 11 Home",
+    "benefits": [
+      "Comfortable ergonomic keyboard with numeric keypad",
+      "Enhanced system security with firmware TPM 2.0",
+      "Immersive dual stereo speakers with Dolby Audio",
+      "Rigid durability testing for reliable business use"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "APPLE 2025 MACBOOT",
+    "description": "13-inch, 10-core CPU and 8-core GPU, 16GB Unified Memory, 256GB",
+    "price": "79,000",
+    "oldPrice": "99,000",
+    "image": "MacBook.jpeg",
+    "promo": "only for May-june",
+    "processor": "Apple M3 Chip (10-Core)",
+    "ram": "16GB Unified Memory",
+    "os": "macOS Sequoia",
+    "benefits": [
+      "Unmatched battery runtime (up to 18 hours of use)",
+      "Stunning high-resolution Retina display with True Tone",
+      "Silent fanless design with zero operating noise",
+      "Lightning-fast processing via custom Apple Silicon architecture"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Lenovo LOQ",
+    "description": "12th Gen,Intel i5-Luna Grey",
+    "price": "43,000",
+    "oldPrice": "87,000",
+    "image": "lenova loq 23.jpg",
+    "promo": "only for May-june",
+    "processor": "Intel Core i5 (12th Gen)",
+    "ram": "16GB DDR5 RAM",
+    "os": "Windows 11 Home",
+    "benefits": [
+      "Powerful entry-level gaming graphics and fast CPU",
+      "High refresh rate display for smooth gameplay visuals",
+      "Advanced thermal system with dual high-speed exhaust fans",
+      "Aggressive futuristic design with premium Luna Grey body"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "ASUS ROG G75VW",
+    "description": "InteL Core i7 3720QM",
+    "price": "83,000",
+    "oldPrice": "1,00000",
+    "image": "ASUS 12.jpg",
+    "promo": "only for May-june",
+    "processor": "Intel Core i7 3720QM",
+    "ram": "16GB DDR3 RAM",
+    "os": "Windows 10 Pro",
+    "benefits": [
+      "Ultimate gaming performance with high-grade Intel i7 CPU",
+      "Dedicated gaming card for 3D modeling and heavy titles",
+      "Dual-fan thermal design with rear exhaust cooling",
+      "Sturdy gamers-oriented chassis with backlight controls"
+    ]
+  }
+]
